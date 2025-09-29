@@ -27,7 +27,12 @@ export class InternalQueueService {
             console.log({event: "InternalQueueService.send", detail: "Process Finshed", item, shouldSend});
             return shouldSend
         } catch (error) {
-            console.error('Error sending to internal queue:', error)
+            console.error({
+                event: "InternalQueueService.send",
+                detail: "Process Failed",
+                error
+            });
+            throw error
         }
     }
 
@@ -41,14 +46,25 @@ export class InternalQueueService {
     }
 
     async getAll(): Promise<any | undefined> {
-        console.log({event: "InternalQueueService.getAll", detail: "Process Started"})
-        const data = await this.RedisHelper.getAll(PROPERTIES.REDIS.KEY)
-        const events = data.map((d: string) => JSON.parse(d))
+        try{
+            console.log({event: "InternalQueueService.getAll", detail: "Process Started"})
 
-        this.RedisHelper.clear(PROPERTIES.REDIS.KEY)
+            const data = await this.RedisHelper.getAll(PROPERTIES.REDIS.KEY)
+            const events = data.map((d: string) => JSON.parse(d))
 
-        console.log({event: "InternalQueueService.getAll", detail: "Process Started", data})
-        return events
+            this.RedisHelper.clear(PROPERTIES.REDIS.KEY)
+
+            console.log({event: "InternalQueueService.getAll", detail: "Process Started", data})
+            return events
+        }
+        catch(error){
+            console.error({
+                event: "InternalQueueService.getAll",
+                detail: "Process Failed",
+                error
+            });
+            throw error
+        }
     }
 
 }

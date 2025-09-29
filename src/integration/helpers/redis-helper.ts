@@ -7,7 +7,6 @@ export class RedisHelper {
     constructor() {
 		this.redisClient = createClient({
 			url: PROPERTIES.REDIS.URL
-
 		});
 		this.redisClient.connect();
 	}

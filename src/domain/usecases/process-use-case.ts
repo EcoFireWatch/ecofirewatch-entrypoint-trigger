@@ -24,12 +24,22 @@ export class ProcessUseCase {
 
             return {
                 status: 200,
-                message: "Event Send"
+                message: "Event Send",
+                data
             }
         }
         catch (error) {
-            console.error(error);
-            return "Event processing failed";
+            console.log({
+                event: "ProcessUseCase.execute",
+                detail: "Process Finished",
+                error
+            });
+
+            return {
+                status: 500,
+                message: "Fail to send event",
+                error
+            }
         }
     }
 }

@@ -4,7 +4,7 @@
   "description": "Lambda to process iot data file",
   "main": "index.ts",
   "scripts": {
-    "build": "webpack --mode=production && zip -r iot-transaction-trigger.zip ./dist ./node_modules",
+    "build": "webpack --mode=production && ./build.sh",
     "start": "node dist/bundle.js",
     "dev": "ts-node-dev src/test.ts"
   },
